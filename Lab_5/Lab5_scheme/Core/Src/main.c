@@ -61,14 +61,15 @@ static void MX_USART2_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-// Hàm ngắt nhận UART: lưu từng byte nhận được vào ring buffer
+// Hàm ngat nhan uart: nhan du lieu dau vao tu virtual terminal
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
     if (huart->Instance == USART2) {
         buffer[index_buffer++] = temp;
         if (index_buffer == MAX_BUFFER_SIZE) {
             index_buffer = 0;
         }
-        buffer_flag = 1;
+
+        buffer_flag = 1; //bao co nhan du lieu moi
         HAL_UART_Receive_IT(&huart2, &temp, 1);
     }
 }
@@ -108,9 +109,9 @@ int main(void)
     MX_ADC1_Init();
     MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-    HAL_ADC_Start(&hadc1);                   // Khởi động bộ chuyển đổi ADC1
-    HAL_UART_Receive_IT(&huart2, &temp, 1);  // Kích hoạt ngắt nhận UART lần đầu
-    uint32_t led_timer = HAL_GetTick();      // Khởi tạo biến đếm thời gian nháy LED
+    HAL_ADC_Start(&hadc1);                   //khoi dong bo chuyen doi ADC1 o che do do lien tuc
+    HAL_UART_Receive_IT(&huart2, &temp, 1);  //kich hoat nhan ngat UART byte dau tien, luu vao temp
+    uint32_t led_timer = HAL_GetTick();      //khoi tao bien dem thoi gian nhay led
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -118,13 +119,15 @@ int main(void)
   while (1)
   {
 	  if (buffer_flag == 1) {
+		  //bat may xu ly khi co byte moi, xong r thi tat
 	            command_parser_fsm();
 	            buffer_flag = 0;
 	        }
 
-	        uart_communication_fsm();
+	        uart_communication_fsm(); //goi lien tuc de kiem tra !RST#, !OK# va dem tg qua 3s
 
 	        if (HAL_GetTick() - led_timer >= 500) {
+	        	//dao trang thai led moi 0.5s
 	            HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
 	            led_timer = HAL_GetTick();
 	        }
