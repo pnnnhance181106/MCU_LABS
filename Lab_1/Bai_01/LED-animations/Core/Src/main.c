@@ -91,9 +91,9 @@ int main(void)
   /* USER CODE END 2 */
 
   while (1) {
+      HAL_Delay(2000);
       HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
       HAL_GPIO_TogglePin(LED_YELLOW_GPIO_Port, LED_YELLOW_Pin);
-      HAL_Delay(2000);
   }
 }
 
