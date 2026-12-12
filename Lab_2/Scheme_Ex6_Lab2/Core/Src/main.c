@@ -43,9 +43,9 @@
 TIM_HandleTypeDef htim2;
 
 /* USER CODE BEGIN PV */
-/* Khai báo biến đếm và c�? hiệu cho Software Timer 0 */
-int timer0_counter = 0;
-int timer0_flag = 0;
+/* Khai báo biến đếm và c�? hiệu cho Software Timer 0 */
+volatile int timer0_counter = 0;
+volatile int timer0_flag = 0;
 int TIMER_CYCLE = 10; // Chu kỳ ngắt của Timer 2 phần cứng là 10ms
 /* USER CODE END PV */
 
@@ -60,13 +60,13 @@ void timer_run(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* Cài đặt th�?i gian đếm lùi cho Software Timer 0 */
+/* Cài đặt th�?i gian đếm lùi cho Software Timer 0 */
 void setTimer0(int duration) {
     timer0_counter = duration / TIMER_CYCLE;
     timer0_flag = 0;
 }
 
-/* Hàm xử lý giảm bộ đếm của Software Timer (g�?i trong hàm ngắt) */
+/* Hàm xử lý giảm bộ đếm của Software Timer (g�?i trong hàm ngắt) */
 void timer_run(void) {
     if (timer0_counter > 0) {
         timer0_counter--;
@@ -110,7 +110,7 @@ int main(void)
   /* Bật ngắt phần cứng Timer 2 */
   HAL_TIM_Base_Start_IT(&htim2);
 
-  /* Khởi tạo lần đầu: hẹn gi�? 1000ms cho LED PA5 */
+  /* Khởi tạo lần đầu: hẹn gi�? 1000ms cho LED PA5 */
   setTimer0(1000);
   /* USER CODE END 2 */
 
@@ -121,9 +121,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /* Kiểm tra khi c�? timer0_flag được dựng lên mức 1 */
+    /* Kiểm tra khi c�? timer0_flag được dựng lên mức 1 */
     if (timer0_flag == 1) {
-        // �?ảo trạng thái đèn LED đ�? nối chân PA5
+        // �?ảo trạng thái đèn LED đ�? nối chân PA5
         HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
 
         // Cài đặt lại Software Timer cho chu kỳ kế tiếp là 2000ms

@@ -70,7 +70,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
         }
 
         buffer_flag = 1; //bao co nhan du lieu moi
-        HAL_UART_Receive_IT(&huart2, &temp, 1);
+        HAL_UART_Receive_IT(&huart2, (uint8_t *)&temp, 1);
     }
 }
 
@@ -110,7 +110,7 @@ int main(void)
     MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
     HAL_ADC_Start(&hadc1);                   //khoi dong bo chuyen doi ADC1 o che do do lien tuc
-    HAL_UART_Receive_IT(&huart2, &temp, 1);  //kich hoat nhan ngat UART byte dau tien, luu vao temp
+    HAL_UART_Receive_IT(&huart2, (uint8_t *)&temp, 1);  //kich hoat nhan ngat UART byte dau tien, luu vao temp
     uint32_t led_timer = HAL_GetTick();      //khoi tao bien dem thoi gian nhay led
   /* USER CODE END 2 */
 
@@ -119,10 +119,9 @@ int main(void)
   while (1)
   {
 	  if (buffer_flag == 1) {
-		  //bat may xu ly khi co byte moi, xong r thi tat
-	            command_parser_fsm();
-	            buffer_flag = 0;
-	        }
+	      buffer_flag = 0;
+	      command_parser_fsm();
+	  }
 
 	        uart_communication_fsm(); //goi lien tuc de kiem tra !RST#, !OK# va dem tg qua 3s
 
@@ -282,7 +281,11 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart) {
+    if (huart->Instance == USART2) {
+        HAL_UART_Receive_IT(&huart2, (uint8_t *)&temp, 1);
+    }
+}
 /* USER CODE END 4 */
 
 /**

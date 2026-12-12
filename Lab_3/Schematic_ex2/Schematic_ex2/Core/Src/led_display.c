@@ -49,34 +49,30 @@ void update7SEG_Buffer(int num_road1, int num_road2) {
 }
 
 void update7SEG(int index) {
+    if (index < 0 || index > 3) return;
+
+    // 1. Tắt toàn bộ 4 LED trước để chống bóng mờ
+    HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, LED_OFF);
+    HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, LED_OFF);
+    HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, LED_OFF);
+    HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, LED_OFF);
+
+    // 2. Cập nhật dữ liệu 7 đoạn
+    display7SEG(led_buffer[index]);
+
+    // 3. Bật duy nhất LED cần hiển thị
     switch (index) {
         case 0:
             HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, LED_ON);
-            HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, LED_OFF);
-            display7SEG(led_buffer[0]);
             break;
         case 1:
-            HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, LED_OFF);
             HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, LED_ON);
-            HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, LED_OFF);
-            display7SEG(led_buffer[1]);
             break;
         case 2:
-            HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, LED_OFF);
             HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, LED_ON);
-            HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, LED_OFF);
-            display7SEG(led_buffer[2]);
             break;
         case 3:
-            HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, LED_OFF);
-            HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, LED_OFF);
             HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, LED_ON);
-            display7SEG(led_buffer[3]);
             break;
         default:
             break;

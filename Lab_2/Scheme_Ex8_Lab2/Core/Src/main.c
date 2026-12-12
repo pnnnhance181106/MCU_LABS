@@ -116,6 +116,7 @@ void updateClockBuffer(void)
 void update7SEG(int index)
 {
     // Tắt toàn bộ 4 transistor PNP bằng mức 1 trước khi quét số mới
+    if (index < 0 || index >= MAX_LED) return;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9, GPIO_PIN_SET);
 
     switch (index) {

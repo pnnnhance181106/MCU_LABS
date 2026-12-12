@@ -302,7 +302,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
         if (dot_counter <= 0)
         {
             dot_counter = 100;
-            HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+            HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
             second++;
             if (second >= 60) {
             	minute++;

@@ -4,9 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-static volatile uint32_t SCH_pendingTicks = 0; //so tick chua duoc dispatcher xu ly
 static sTask SCH_tasks_G[SCH_MAX_TASKS];
-static uint32_t current_task_count = 0;
+static volatile uint32_t current_task_count = 0;
 static uint32_t next_task_id = 1;
 
 /**

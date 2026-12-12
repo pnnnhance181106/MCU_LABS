@@ -140,6 +140,7 @@ void updateClockBuffer(void)
 void update7SEG(int index)
 {
     // Tắt cả 4 transistor PNP bằng cách xuất mức 1 vào PA6..PA9
+    if (index < 0 || index >= MAX_LED) return;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9, GPIO_PIN_SET);
 
     switch (index) {
@@ -168,6 +169,7 @@ void update7SEG(int index)
 void updateLEDMatrix(int index)
 {
     // TẮT tất cả 8 cột (ENM0..ENM7 = 1 để ULN2803 kéo ngõ ra v�? 0V)
+    if (index < 0 || index >= MAX_LED_MATRIX) return;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_10 | GPIO_PIN_11 |
                              GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
 

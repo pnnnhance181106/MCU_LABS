@@ -11,10 +11,10 @@
 #define CMD_OK   2
 
 // Các biến dùng chung giữa ngắt UART và 2 FSM
-extern uint8_t temp;
-extern uint8_t buffer[MAX_BUFFER_SIZE];
-extern uint8_t index_buffer;
-extern uint8_t buffer_flag;
+extern volatile uint8_t temp;
+extern volatile uint8_t buffer[MAX_BUFFER_SIZE];
+extern volatile uint8_t index_buffer;
+extern volatile uint8_t buffer_flag;
 
 extern uint8_t command_flag;
 extern uint8_t command_data;

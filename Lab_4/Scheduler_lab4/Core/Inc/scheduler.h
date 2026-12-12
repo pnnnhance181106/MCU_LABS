@@ -17,9 +17,9 @@
 
 typedef struct {
     void (*pTask)(void);
-    uint32_t Delay;
+    volatile uint32_t Delay;
     uint32_t Period;
-    uint8_t RunMe;
+    volatile uint8_t RunMe;
     uint32_t TaskID;
 } sTask;
 

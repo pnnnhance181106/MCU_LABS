@@ -8,18 +8,21 @@
 #include "timer.h"
 #include "input_reading.h"
 
-static int timer_counter[NO_OF_TIMERS] = {0};
-static int timer_flag[NO_OF_TIMERS] = {0};
+static volatile int timer_counter[NO_OF_TIMERS] = {0};
+static volatile int timer_flag[NO_OF_TIMERS] = {0};
 
-// duration truyền vào tính bằng mili-giây (ms), ví dụ: setTimer(2, 250);
 void setTimer(int index, int duration) {
     if (index >= 0 && index < NO_OF_TIMERS) {
-        timer_counter[index] = duration / TIMER_CYCLE;
-        timer_flag[index] = 0;
+        if (duration <= 0) {
+            timer_counter[index] = 0;
+            timer_flag[index] = 1;
+        } else {
+            timer_counter[index] = duration;
+            timer_flag[index] = 0;
+        }
     }
 }
 
-// Kiểm tra xem timer đã đếm xong chưa (trả về 1 nếu đã hết giờ)
 int isTimerExpired(int index) {
     if (index >= 0 && index < NO_OF_TIMERS) {
         if (timer_flag[index] == 1) {
@@ -29,12 +32,12 @@ int isTimerExpired(int index) {
     return 0;
 }
 
-// Hàm giảm bộ đếm mỗi lần có ngắt Timer
 void timerRun(void) {
     for (int i = 0; i < NO_OF_TIMERS; i++) {
         if (timer_counter[i] > 0) {
-            timer_counter[i]--;
+            timer_counter[i] -= TIMER_CYCLE;
             if (timer_counter[i] <= 0) {
+                timer_counter[i] = 0;
                 timer_flag[i] = 1;
             }
         }

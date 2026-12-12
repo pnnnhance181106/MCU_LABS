@@ -4,11 +4,11 @@
 #define WAIT_START 0
 #define READ_CMD   1
 
-uint8_t temp = 0;
-uint8_t buffer[MAX_BUFFER_SIZE];
-uint8_t index_buffer = 0;
+volatile uint8_t temp = 0;
+volatile uint8_t buffer[MAX_BUFFER_SIZE];
+volatile uint8_t index_buffer = 0;
 uint8_t index_buffer_read = 0;
-uint8_t buffer_flag = 0;
+volatile uint8_t buffer_flag = 0;
 
 uint8_t command_flag = 0;
 uint8_t command_data = CMD_NONE;
@@ -42,9 +42,11 @@ void command_parser_fsm(void) {
                     if (strcmp(cmd_str, "RST") == 0) {
                         command_flag = 1;
                         command_data = CMD_RST;
+                        break;
                     } else if (strcmp(cmd_str, "OK") == 0) {
                         command_flag = 1;
                         command_data = CMD_OK;
+                        break;
                     }
                     parser_state = WAIT_START;
                 } else {

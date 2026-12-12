@@ -97,14 +97,41 @@ void traffic_setting_update(void) {
 
 	if (button_2_pressed) {
 		(*tempTime)++;
-		if (*tempTime > 99) {
-			*tempTime = 1;
+		int maxVal = (mode == MODE_RED) ? 99 : 98;
+		int minVal = (mode == MODE_RED) ? 2  : 1;
+		if (*tempTime > maxVal) {
+			*tempTime = minVal;
 		}
 		update7SEG_Buffer(mode, *tempTime);
 	}
 
 	if (button_3_pressed) {
 		*currTime = *tempTime;
+
+		// Đồng bộ redTime = greenTime + yellowTime và đảm bảo <= 99
+		if (mode == MODE_RED) {
+			if (redTime < 2) redTime = 2;
+			if (yellowTime >= redTime) {
+				yellowTime = redTime - 1;
+			}
+			greenTime = redTime - yellowTime;
+			tempYellowTime = yellowTime;
+			tempGreenTime = greenTime;
+		} else if (mode == MODE_YELLOW) {
+			if (greenTime + yellowTime > 99) {
+				greenTime = 99 - yellowTime;
+				tempGreenTime = greenTime;
+			}
+			redTime = greenTime + yellowTime;
+			tempRedTime = redTime;
+		} else if (mode == MODE_GREEN) {
+			if (greenTime + yellowTime > 99) {
+				yellowTime = 99 - greenTime;
+				tempYellowTime = yellowTime;
+			}
+			redTime = greenTime + yellowTime;
+			tempRedTime = redTime;
+		}
+
 		update7SEG_Buffer(mode, *currTime);
 	}
-}

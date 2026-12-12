@@ -146,6 +146,7 @@ void updateClockBuffer(void)
 void update7SEG(int index)
 {
     // Tắt 4 transistor PNP
+    if (index < 0 || index >= MAX_LED) return;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9, GPIO_PIN_SET);
 
     switch (index) {
@@ -174,6 +175,7 @@ void update7SEG(int index)
 void updateLEDMatrix(int index)
 {
     // TẮT tất cả 8 cột = 0V - tắt toàn bộ đèn
+    if (index < 0 || index >= MAX_LED_MATRIX) return;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_10 | GPIO_PIN_11 |
                              GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
 
@@ -217,24 +219,36 @@ void shift_matrix_left(void)
 void setTimer1(int duration)
 {
     timer1_counter = duration / TIMER_CYCLE;
+    if (duration > 0 && timer1_counter == 0) {
+        timer1_counter = 1;
+    }
     timer1_flag = 0;
 }
 
 void setTimer2(int duration)
 {
     timer2_counter = duration / TIMER_CYCLE;
+    if (duration > 0 && timer1_counter == 0) {
+        timer1_counter = 1;
+    }
     timer2_flag = 0;
 }
 
 void setTimer3(int duration)
 {
     timer3_counter = duration / TIMER_CYCLE;
+    if (duration > 0 && timer1_counter == 0) {
+        timer1_counter = 1;
+    }
     timer3_flag = 0;
 }
 
 void setTimer4(int duration)
 {
     timer4_counter = duration / TIMER_CYCLE;
+    if (duration > 0 && timer1_counter == 0) {
+        timer1_counter = 1;
+    }
     timer4_flag = 0;
 }
 
