@@ -178,7 +178,7 @@ void updateLEDMatrix(int index)
                              GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
 
     //  Xuất dữ liệu bit của cột ra 8 Hàng (ROW0..ROW7 nối PB8..PB15)
--
+
     uint8_t row_val = matrix_buffer[index];
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8,  (row_val & 0x01) ? GPIO_PIN_RESET : GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9,  (row_val & 0x02) ? GPIO_PIN_RESET : GPIO_PIN_SET);
