@@ -135,3 +135,4 @@ void traffic_setting_update(void) {
 
 		update7SEG_Buffer(mode, *currTime);
 	}
+]

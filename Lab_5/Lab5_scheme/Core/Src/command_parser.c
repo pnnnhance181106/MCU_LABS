@@ -38,17 +38,19 @@ void command_parser_fsm(void) {
                     // Gặp lại dấu '!' mới -> reset gói tin để bắt đầu lại
                     cmd_index = 0;
                 } else if (c == '#') {
-                    cmd_str[cmd_index] = '\0'; // Kết thúc chuỗi C
+                    cmd_str[cmd_index] = '\0';
+                    parser_state = WAIT_START;
                     if (strcmp(cmd_str, "RST") == 0) {
                         command_flag = 1;
                         command_data = CMD_RST;
-                        break;
+                        if (index_buffer_read != index_buffer) buffer_flag = 1;
+                        return;
                     } else if (strcmp(cmd_str, "OK") == 0) {
                         command_flag = 1;
                         command_data = CMD_OK;
-                        break;
+                        if (index_buffer_read != index_buffer) buffer_flag = 1;
+                        return;
                     }
-                    parser_state = WAIT_START;
                 } else {
                     if (cmd_index < 9) {
                         cmd_str[cmd_index++] = c;
