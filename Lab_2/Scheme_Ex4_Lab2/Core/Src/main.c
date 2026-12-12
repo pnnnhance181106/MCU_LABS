@@ -46,7 +46,7 @@ TIM_HandleTypeDef htim2;
 const int MAX_LED = 4;
 int led_buffer[4] = {1, 2, 3, 0};
 
-int led_counter = 10;  // 10 * 10ms = 100ms
+int led_counter = 25;  // 25 * 10ms = 250ms
 int dot_counter = 100; // 100 * 10ms = 1000ms = 1s
 int led_index = 0;
 /* USER CODE END PV */
@@ -148,11 +148,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
             HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
         }
 
-        // 2. Quét chuyển LED mỗi 500ms (50 * 10ms = 500ms)
+        // 2. Quét chuyển LED mỗi 250ms (25 * 10ms = 250ms)
         led_counter--;
         if (led_counter <= 0)
         {
-            led_counter = 10;
+            led_counter = 25;
 
             update7SEG(led_index);
 
